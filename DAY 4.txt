@@ -1,0 +1,200 @@
+Task 2.  
+	Configure single area OSPF on all routers with the ff:  
+	- All routers belong to AREA 2
+	- Use OSPF Process 5
+	- Assign each router's LOOPBACK 0 as their router ID.
+	- The link between R2 & R3 must be point-to-point.
+	- R1 must have the lowest priority on its e0/0 & e0/1 interfaces.
+	- Advertise all Connected routes.
+conf t
+username admin priv 15 secret pass
+username intern priv 1 secret pass
+line vty 0 14
+login local
+transport input all
+ip domain-name ccna.sec
+hostname CoreTAAS-SEC-41
+crypto key generate rsa
+
+CoreBABA-
+conf t
+int fa0/9
+no ip add
+sw
+monitor session 1 source interface fa0/3, fa0/5, fa0/7
+monitor session 1 destination int fa0/1,fa0/9
+end
+
+conf t
+ip route 0.0.0.0 0.0.0.0 208.8.8.2
+ip domain lookup
+ip name-server 8.8.8.8 1.1.1.1
+end
+
+pornhub.com 66.254.114.41
+redtube.com 66.654.11.238
+faketaxi.com 66.254.114.234
+bangbros.com 66.254.114.234
+pinayflix.com 172.67.146.93
+iyouttube.com 208.77.20.35
+youporn.com 66.254.114.79
+
+config t
+no ip access-list standard FWP1
+ip access-list standard FWP1
+deny 162.159.136.0 0.0.0.3
+deny 104.21.0.0 127.0.0.0
+deny 172.67.0.0 0.0.255.255
+deny 104.0.0.0 2.255.255.255
+deny host 74.206.167.226
+deny host 138.199.24.211
+permit any
+int gi 1
+ip access-group FWP1 in
+end
+show ip access-list int g1
+
+nslookup -type=www                 8.8.8.8
+
+### Block torrents
+~~~
+www.thepiratebay.org
+www.limetorrents.com
+www.freeanimeonline.com
+www.torlock2.com
+www.hentaisites.com
+www.iptorrents.com
+
+int g1 1
+no ip access-group fwp1 in
+end
+
+disco
+
+208.8.8.100 www.bet100.com(HOME)
+
+!@UTM-PH
+conf t
+ no ip access-list extended FWP4
+ ip access-list extended FWP4
+ permit tcp Any host www.bet100.com eq 80 log
+ permit tcp Any host www.bet100.com eq 443 log
+ permit icmp Any host www.bet100.com log
+ permit tcp Any host www.bet100.com eq 22 log
+ permit tcp Any host www.bet100.com eq 53 log
+ Int gi 1
+  ip access-group FWP4 in
+  end
+
+task
+conf t
+no ip access-list extended FWP5
+ip access-list extended FWP5
+permit tcp Any host www.bet100.com eq 23 log
+permit udp Any host www.bet100.com eq 1443 log
+permit icmp Any host www.bet100.com log
+permit tcp Any host www.bet100.com eq 3306 log
+permit tcp Any host www.bet100.com eq 5432 log
+permit tcp Any host www.bet100.com eq 53 log
+permit tcp Any host www.bet100.com eq 21 log
+permit tcp Any host www.bet100.com eq 22 log
+deny any
+Int gi 1
+ip access-group FWP5 in
+end
+
+PH<JP Building
+sudo su
+adduser admin
+pass
+pass
+
+PH
+conf t
+no ip route 0.0.0.0 0.0.0.0 208.8.8.11
+no ip route 0.0.0.0 0.0.0.0 208.8.8.12
+ip route 0.0.0.0 0.0.0.0 208.8.8.2
+end
+ping 8.8.8.8
+
+=======NAT INSIDE and Outside====
+UTM PH
+conf t
+int g1
+ip nat outside
+int g3
+ip nat inside
+!
+ip access-list extended INTERNET
+permit ip 10.11.11.96 0.0.0.31 any
+!
+ip nat inside source list INTERNET int g1 overload
+end
+
+UT-PH-PORT FORWARDING
+conf t
+ip nat inside source static tcp 10.11.11.101 80 208.8.8.80 8080
+ip nat inside source static tcp 10.11.11.101 80 208.8.8.80 2222
+end
+
+assignment
+
+UTM-JP 10.21.21.208 /28
+port forwarding rule
+10.21.21.211 JP > 208.8.8.90
+
+
+
+
+conf t
+ip nat inside source static tcp 10.21.21.211 22 208.8.8.90 2525
+ip nat inside source static tcp 10.21.21.211 80 208.8.8.90 1775
+ip nat inside source static tcp 10.21.21.211 443 208.8.8.90 8443
+
+serialization 
+-xml
+-json
+
+from netmiko import ConnectHandler
+import json
+
+## READ JSON FILE
+with open ('ph.json', 'r') as jfile:
+    pfile = json.load(jfile)
+    print(pfile)
+    
+
+## DEVICE INFO
+ph = {
+    'device_type': 'cisco_ios',
+    'ip':'192.168.102.11',
+    'username': 'admin',
+    'password': 'pass',
+    'port' : '22',
+    'secret': 'pass'
+}
+
+### COMMANDS
+com = [
+    f'int {pfile["type"]} {pfile["id"]} ',
+    f'ip add {pfile["ipv4"]["ip"]} {pfile["ipv4"]["mask"]}',
+    f'desc {pfile["ipv4"]["desc"]}',
+    'end'
+]
+
+## CONNECT
+cli = ConnectHandler(**ph)
+cli.enable()
+output= cli.send_config_set(com)
+siib = cli.send_command('show ip int br')
+cli.disconnect()
+
+print(siib)
+
+
+
+
+
+
+
+
