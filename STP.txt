@@ -1,0 +1,166 @@
+exam 15% total score(Estimate)
+
+2001:fd8:2648::/48-CaiSarap
+
+globeAyala:                      GlobeAyalabang
+    64sites                           1024
+
+convert:      2r6                       2r10              
+add:          /48+6=/54                  /48+10=/58
+
+8421 8421 8421 8421
+
+ifingermo: 
+siopao     
+
+4i=     0000, 0040, 0080, 00c0, 0100
+3rd=
+
+2r9
+/48+9=57
+
+0000, 0080,0100,0180,0200,0280
+conf t
+ipv6 unicast-routing
+int loopback 0
+ipv6 address 2001:fd8:2648:0000::aaaa/57
+!
+int loopback 1
+ipv6 address 2001:fd8:2648:0080::aaaa/57
+!
+int loopback 2
+ipv6 address 2001:fd8:2648:0100::aaaa/57
+!
+int loopback 3
+ipv6 address 2001:fd8:2648:0180::aaaa/57
+!
+int loopback 4
+ipv6 address 2001:fd8:2648:0200::aaaa/57
+!
+int loopback 5
+ipv6 address 2001:fd8:2648:0280::aaaa/57
+end
+
+task 2 2001:fd8d::/32
+CaiSarap
+Convert   32r5=37
+IfingerSiopao 2nd octet 8i
+
+conf t
+ipv6 unicast-routing
+int loopback 0
+ipv6 address 2001:fd8:2648:0000::ffff/37
+!
+int loopback 1
+ipv6 address 2001:fd8:2648:0800::ffff/37
+!
+int loopback 2
+ipv6 address 2001:fd8:2648:1000::ffff/37
+!
+int loopback 3
+ipv6 address 2001:fd8:2648:1800::ffff/37
+!
+int loopback 4
+ipv6 address 2001:fd8:2648:2000::ffff/37
+!
+int loopback 5
+ipv6 address 2001:fd8:2648:2800::ffff/37
+end
+
+do sh run int | inc 36
+
+2001 2001:fd8:3304::/48 subnet to : 8192 offices: 
+covert: 2r13
+add /48+13=/61
+ifinger8i
+4thSiopao=0000
+
+conf t
+ipv6 unicast-routing
+int loopback 0
+ipv6 address 2001:fd8:3304:0000::ffff/61
+!
+int loopback 1
+ipv6 address 2001:fd8:3304:0008::ffff/61
+!
+int loopback 2
+ipv6 address 2001:fd8:3304:0010::ffff/61
+!
+int loopback 3
+ipv6 address 2001:fd8:3304:0018::ffff/61
+!
+int loopback 4
+ipv6 address 2001:fd8:3304:0020::ffff/61
+!
+int loopback 5
+ipv6 address 2001:fd8:3304:2800::ffff/61
+end
+
+TASK2: Your Salary=Your ability:
+
+enable/cdp/lldp in real switch:
+conf t
+lldp run
+int range e0/0-3
+lldp transmit
+lldp receive
+end 
+show lldp neighbor
+show cdp neighbor(Cisco)
+
+A4
+
+conf t
+lldp run
+int range e0/0-3
+lldp transmit
+lldp receive
+end 
+show lldp neighbor
+show cdp neighbor
+
+5 superheroes of switches
+Q-802.1q(trunking)
+D-802.1d(STP)
+W-802.1w(RSTP)
+S-802.1s(MWSTP)
+X--Port
+
+How to trunk in easy way
+
+STED
+SMT
+STAV
+STNV
+
+TRUNK 802.1q/ Trunking taas/baba
+
+config t
+Int Range fa0/10-12
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+C1-C2
+how to trunk real world switch
+conf t
+Int Range E2/0-2
+ switchport trunk Encap Dot1Q
+ switchport mode trunk
+ switchport trunk allowed vlan 1-100
+ switchport trunk native vlan 1
+ no shut
+ do sh int trunk
+
+Config t
+spanning-tree mode pvst
+spanning-tree vlan 1-100 root Primary
+do sh spanning-tree vlan 1            
+
+
+
+
+
